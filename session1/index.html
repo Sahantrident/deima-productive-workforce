@@ -477,8 +477,20 @@ function show(){S.forEach((s,n)=>s.classList.toggle('on',n===i));bar.style.width
 function vids(){S.forEach((sl,n)=>{const id=sl.dataset.yt;if(!id)return;const f=sl.querySelector('.vframe');
  if(n===i){if(!f.firstChild){const fr=document.createElement('iframe');
   fr.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&rel=0&modestbranding=1&playsinline=1&controls=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);fr.referrerPolicy='strict-origin-when-cross-origin';
-  fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';fr.allowFullscreen=true;fr.title=(sl.querySelector('h1,h2')||{}).textContent||'Video';f.appendChild(fr)}}
+  fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';fr.allowFullscreen=true;fr.title=(sl.querySelector('h1,h2')||{}).textContent||'Video';fr.addEventListener('load',()=>kick(fr));f.appendChild(fr)}else kick(f.firstChild)}
  else if(f.firstChild){f.innerHTML='';sl.querySelectorAll('.sbtn').forEach(b=>{b.dataset.on='0';b.textContent='🔊 Sound on'})}})}
+function ytc(fr,func){try{fr.contentWindow.postMessage(JSON.stringify({event:'command',func,args:[]}),'*')}catch(e){}}
+const YS=new WeakMap();
+addEventListener('message',e=>{if(!/youtube/.test(e.origin))return;let d;try{d=JSON.parse(e.data)}catch(x){return}
+ const fr=[...document.querySelectorAll('.vframe iframe')].find(x=>x.contentWindow===e.source);if(!fr)return;
+ if(d.info&&typeof d.info.playerState==='number')YS.set(fr,d.info.playerState);
+ if(d.event==='onReady')kick(fr)});
+function kick(fr){if(!fr)return;let n=0;clearInterval(fr._k);
+ const t=()=>{if(!fr.isConnected||n++>12){clearInterval(fr._k);return}
+  try{fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*')}catch(e){}
+  if(YS.get(fr)===1&&n>3){clearInterval(fr._k);return}
+  const b=fr.closest('.slide').querySelector('.sbtn');if(!b||b.dataset.on!=='1')ytc(fr,'mute');ytc(fr,'playVideo')};
+ t();fr._k=setInterval(t,700)}
 function snd(btn){const f=btn.closest('.slide').querySelector('.vframe iframe');if(!f)return;const on=btn.dataset.on!=='1';
  try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:on?'unMute':'mute',args:[]}),'*');f.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}),'*')}catch(e){}
  btn.dataset.on=on?'1':'0';btn.textContent=on?'🔇 Sound off':'🔊 Sound on'}
