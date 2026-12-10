@@ -1,0 +1,108 @@
+DEIMA CAMPUS · SESSION 3 · COPY-PASTE PACK
+Kit: https://sahantrident.github.io/deima-productive-workforce/session3/kit/
+
+==================================================
+0. Copilot study buddy prompt (paste into free Copilot Chat)
+==================================================
+You are my friendly study buddy and tutor for Deima Campus Session 3: OneDrive, SharePoint (our intranet), Microsoft Bookings, Outlook newsletters and simple Power Automate flows.
+About me: I work at Deima [Travels / Campus / Consultancy / Group]. We use Microsoft 365 Business Standard. We do NOT use Teams (we use Zoom). I only have the free Copilot Chat.
+Today's tutorials: 1) create a team site, 2) front page (banner, welcome text, quick links), 3) an About page, 4) a news post, 5) a list from a CSV, 6) a personal booking page, 7) a shared team booking page, 8) a Deima Pulse newsletter.
+Our demo kit (images, sample files, copy-paste text) is here: https://sahantrident.github.io/deima-productive-workforce/session3/kit/
+When I say 'Help with tutorial [number]': guide me one step at a time, wait for me to say 'done', and tell me which kit file or text to use.
+When I ask a question: answer in 2–3 simple sentences, give numbered steps with exact button names, one Deima example and one common mistake. If you are not sure a button name is current, say so.
+When I type QUIZ ME: ask 5 multiple-choice questions one at a time. Never ask for passwords or personal ID details.
+
+==================================================
+1. SharePoint site
+==================================================
+Site name: Deima Travels Hub
+
+Description: Tour packages, supplier documents, visa checklists and team news for Deima Travels.
+
+==================================================
+2. Front page: welcome text
+==================================================
+Welcome to Deima Travels Hub 👋
+Your one place for tour packages, supplier documents, visa checklists and team news.
+Can't find something? Ask your team lead.
+
+==================================================
+3. Front page: quick links (title | link)
+==================================================
+Deima website | https://deimagroup.com
+Outlook | https://outlook.office.com
+Planner | https://planner.cloud.microsoft
+Copilot Chat | https://m365.cloud.microsoft
+
+==================================================
+4. New page: About
+==================================================
+About Deima Travels (sample text, edit for your team)
+
+Who we are
+The Deima Travels team plans tours, trips and travel support for our clients.
+
+What you'll find on this hub
+• Latest tour packages and price lists
+• Supplier contracts and contacts
+• Visa and document checklists
+• Team news and updates
+
+Who to ask
+[Add your team lead's name and email]
+
+==================================================
+5. News post
+==================================================
+🎄 Deima Christmas Party · Thursday 17 December
+
+Join the whole Deima family to celebrate the year! 🎉
+Venue and time: [add details]
+Join Secret Santa using the RSVP form: [add form link]
+See you there!
+
+==================================================
+6. List
+==================================================
+List name: Tour Enquiries
+
+Columns: Client name · Destination · Travel date · Pax · Status (New / Quoted / Booked) · Owner
+
+Or import: deima-tour-enquiries-SAMPLE.csv
+
+==================================================
+7. Personal booking page (meeting type)
+==================================================
+Title: 30-min course enquiry call
+
+Description: Book a free 30-minute Zoom call to talk about Deima Campus courses and intake dates.
+
+Location: Zoom: [paste your Zoom meeting link]
+
+==================================================
+8. Shared team booking page
+==================================================
+Booking page name: Deima Campus Counselling
+
+Service: Course counselling · 30 min · Zoom
+
+Description: Talk to a Deima Campus counsellor about courses, fees and the next intake. Choose a time that suits you.
+
+==================================================
+9. Outlook newsletter
+==================================================
+Deima Pulse · December 2026
+
+Hi team 👋 Here's what's happening at Deima this month.
+
+🚀 Productive Workforce Pilot: 3 of 4 sessions done!
+We've learned Planner, Loop, Power Automate, SharePoint and Bookings. Thank you for building real things for your teams.
+
+🎄 Christmas Party · Thursday 17 December
+Join us to celebrate the year. RSVP and join Secret Santa: [add form link]
+
+🏆 Shout-outs
+[Add 2–3 names and what they built or did well this month]
+
+📅 Coming up
+Session 4 · Show what you built · Thursday 17 December · Online
