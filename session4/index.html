@@ -56,6 +56,11 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .quizcard{display:flex;gap:18px;align-items:center;background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:14px 18px;margin-bottom:16px;flex-wrap:wrap}
 .quizcard img{background:#fff;border-radius:8px;padding:6px;flex:none}
 .qbtn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:600;padding:9px 16px;border-radius:8px;text-decoration:none}
+#quizpage{padding:24px clamp(16px,5vw,64px) 48px;max-width:1000px;margin:0 auto}
+.qbig{display:flex;gap:32px;align-items:center;flex-wrap:wrap;background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:24px;margin-top:12px}
+.qbig img{background:#fff;border-radius:10px;padding:8px;width:min(300px,100%);height:auto}
+.qcode-l{font-size:14px;font-weight:600;color:var(--mut)}.qcode{font-size:56px;font-weight:700;letter-spacing:4px;line-height:1.1}
+.qparts{display:grid;gap:8px;margin-top:18px}.qparts div{border-left:4px solid var(--gold);padding:4px 10px}.qparts b,.qparts span{display:block}.qparts span{font-size:14px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -100,7 +105,7 @@ th{font-size:13px;color:var(--mut);font-weight:600}
 <header class="hero">
   <div class="kick">Productive Workforce Pilot · Session 4 of 4 · Slides + trainer playbook</div>
   <h1>Plan My Second Brain</h1>
-  <p>Page 1: today's slides. Page 2: the playbook with prompts, PARA, the form and the Project Launchpad flow step by step. Page 3: the Microsoft 365 apps, ME vs US.</p>
+  <p>Page 1: today's slides. Page 2: the playbook with prompts, PARA, the form and the Project Launchpad flow step by step. Page 3: the Microsoft 365 apps, ME vs US. Page 4: the quiz.</p>
   <div class="chips"><span class="chip">Thu 17 Dec 2026</span><span class="chip">2 hours · Zoom</span><span class="chip">Then the Christmas party</span></div>
 </header>
 
@@ -108,24 +113,34 @@ th{font-size:13px;color:var(--mut);font-weight:600}
   <button role="tab" id="t-slides" aria-controls="p-slides" aria-selected="true">📊 1 · Slides</button>
   <button role="tab" id="t-play" aria-controls="p-play" aria-selected="false">📘 2 · Playbook</button>
   <button role="tab" id="t-apps" aria-controls="p-apps" aria-selected="false">🧰 3 · M365 apps (35+)</button>
+  <button role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="false">🎯 4 · Quiz</button>
 </div>
 <div id="p-slides" role="tabpanel" aria-labelledby="t-slides">
 <div id="viewer">
-  <div class="quizcard">
-    <img src="quiz-qr.png" alt="QR code to join the Wayground quiz" width="150" height="150">
-    <div><div class="kick">🎯 Quick quiz · 10 questions</div>
-      <h3 style="margin:.2em 0">Join on your phone</h3>
-      <p class="mut" style="margin:0 0 10px">Scan the QR or tap the link. No login needed. Game code <b>781644</b>.</p>
-      <a class="qbtn" href="https://wayground.com/join?gc=781644" target="_blank" rel="noopener">Open the quiz ↗</a>
-      <span class="mut" style="font-size:13px;margin-left:8px">wayground.com/join?gc=781644</span></div>
-  </div>
-    <div class="sbar"><span class="ttl" id="sTitle"></span><span class="cnt" id="sCount"></span>
+  <div class="sbar"><span class="ttl" id="sTitle"></span><span class="cnt" id="sCount"></span>
     <button class="ghost" id="sPrev" aria-label="Previous slide">‹ Prev</button><button id="sNext" aria-label="Next slide">Next ›</button>
     <button class="ghost" id="sFull">⛶ Full screen</button>
 </div>
   <div class="stage" id="stage"><img id="sImg" alt=""></div>
   <p class="mut" style="font-size:14px">Use ← → keys or swipe. Tap a slide below to jump.</p>
   <div class="thumbs" id="thumbs"></div>
+</div>
+</div>
+<div id="p-quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+<div id="quizpage">
+  <div class="kick">🎯 Quick quiz · 10 questions · 20 seconds each</div>
+  <h2>Join the quiz on your phone</h2>
+  <p class="mut">Scan the QR code or tap the button. No login needed.</p>
+  <div class="qbig">
+    <img src="quiz-qr.png" alt="QR code to join the Wayground quiz" width="300" height="300">
+    <div>
+      <div class="qcode-l">Game code</div>
+      <div class="qcode">781644</div>
+      <p class="mut" style="margin:6px 0 16px">wayground.com/join</p>
+      <a class="qbtn" href="https://wayground.com/join?gc=781644" target="_blank" rel="noopener">Open the quiz ↗</a>
+      <div class="qparts"><div><b>1–5 · Revision</b><span>Sessions 1–3: Planner, Power Automate, OneDrive, Bookings</span></div><div><b>6–10 · Today</b><span>PARA + CODE + Project Launchpad</span></div></div>
+    </div>
+  </div>
 </div>
 </div>
 <div id="p-apps" role="tabpanel" aria-labelledby="t-apps" hidden>
@@ -444,9 +459,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove(
 (function(){
 const T=["Plan My Second Brain", "By the end of today you can…", "Agenda · 2 hours", "Show me your homework", "Our journey so far", "Too much to remember", "Where today's idea comes from", "PARA: four folders for everything", "Same four folders, every company", "You already built a Second Brain", "CODE at the personal level", "Project Launchpad: one submit, everything set up", "Ask “Where will I use this?”", "One name, everywhere", "Nimal's journey", "Nimal's Japan trip in six steps", "Your turn: the Korea group · 10 min", "Create corner · 20 min", "What Express looks like at Deima", "Microsoft 365: 35+ apps, each built for a job", "Everything you learned, sorted into CODE", "Quick quiz · 10 questions", "Your 30-day daily flow", "Team Second Brain: monthly digest in Deima Pulse", "Your certificate", "Feedback, then questions", "Thank you"];
 const pS=document.getElementById('p-slides'),pP=document.getElementById('p-play');
-const TABS={slides:['t-slides','p-slides'],play:['t-play','p-play'],apps:['t-apps','p-apps']};
+const TABS={slides:['t-slides','p-slides'],play:['t-play','p-play'],apps:['t-apps','p-apps'],quiz:['t-quiz','p-quiz']};
 function tab(w){if(!TABS[w])w='slides';for(const k in TABS){const on=k===w;document.getElementById(TABS[k][0]).setAttribute('aria-selected',on);document.getElementById(TABS[k][1]).hidden=!on}try{localStorage.setItem('s4tab',w)}catch(e){}window.scrollTo(0,0)}
-const tS=document.getElementById('t-slides'),tP=document.getElementById('t-play');document.getElementById('t-apps').onclick=()=>tab('apps');
+const tS=document.getElementById('t-slides'),tP=document.getElementById('t-play');document.getElementById('t-apps').onclick=()=>tab('apps');document.getElementById('t-quiz').onclick=()=>tab('quiz');
 document.querySelectorAll('.afilter button').forEach(b=>b.onclick=()=>{document.getElementById('apps').dataset.f=b.dataset.f;document.querySelectorAll('.afilter button').forEach(x=>x.classList.toggle('on',x===b))});
 tS.onclick=()=>tab('slides');tP.onclick=()=>tab('play');
 document.querySelectorAll('nav.toc a').forEach(a=>a.addEventListener('click',()=>{if(pP.hidden)tab('play')}));
