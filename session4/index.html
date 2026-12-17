@@ -61,6 +61,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .qbig img{background:#fff;border-radius:10px;padding:8px;width:min(300px,100%);height:auto}
 .qcode-l{font-size:14px;font-weight:600;color:var(--mut)}.qcode{font-size:56px;font-weight:700;letter-spacing:4px;line-height:1.1}
 .qparts{display:grid;gap:8px;margin-top:18px}.qparts div{border-left:4px solid var(--gold);padding:4px 10px}.qparts b,.qparts span{display:block}.qparts span{font-size:14px;color:var(--mut)}
+.opener{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:18px}
+.vwrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
+.vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
@@ -117,6 +120,12 @@ th{font-size:13px;color:var(--mut);font-weight:600}
 </div>
 <div id="p-slides" role="tabpanel" aria-labelledby="t-slides">
 <div id="viewer">
+  <div class="opener" id="opener">
+    <div class="kick">🎬 Opener · watch first</div>
+    <h3 style="margin:.2em 0 .6em">Monkey Business: don't trade the big picture for a small craving</h3>
+    <div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/FaV90HyywFo?rel=0" title="Monkey Business | Animated Short Film" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <p class="mut" style="margin:.6em 0 0;font-size:14px">Ask after: What was his "soda"? What's yours at work? · Not playing? <a href="https://youtu.be/FaV90HyywFo" target="_blank" rel="noopener">Open on YouTube ↗</a></p>
+  </div>
   <div class="sbar"><span class="ttl" id="sTitle"></span><span class="cnt" id="sCount"></span>
     <button class="ghost" id="sPrev" aria-label="Previous slide">‹ Prev</button><button id="sNext" aria-label="Next slide">Next ›</button>
     <button class="ghost" id="sFull">⛶ Full screen</button>
