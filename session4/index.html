@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 4 Playbook – Plan My Second Brain</title>
+<meta name="claude:search" content="A trainer's playbook for the final session of a Microsoft 365 staff pilot. It lists a pre-session checklist, the Project Launchpad form, copy-ready Copilot prompts, and a step-by-step guide with copy-ready expressions for a Forms-to-OneDrive-to-To Do automation called Project Launchpad. Navy and gold page with copy buttons, like a facilitator guide or runbook.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#011B3E;--gold:#DBB64E;--bg:light-dark(#F5F7FA,#07111F);--card:light-dark(#fff,#0E2142);--ink:light-dark(#0B1A33,#EEF2F8);--mut:light-dark(#4A5872,#A8B5CC);--line:light-dark(#DCE2EC,#22395F);--code:light-dark(#F0F3F8,#0A1A33);--ok:#1E8E5A;--bad:#C2413B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:18px;margin:1.2em 0 .4em}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border-radius:8px;min-height:40px;padding:8px 14px;border:0;background:var(--gold);color:var(--navy);font-weight:600}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.shots{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));margin:6px 0 10px}
+.shot{padding:0;border:1px solid var(--line);background:var(--card);border-radius:8px;overflow:hidden;min-height:0;display:block;width:100%}
+.shot img{display:block;width:100%;height:auto}
+.ov{margin:12px 0 18px;max-width:320px}.ov figcaption{font-size:13px;margin-top:4px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:9999;padding:16px;cursor:zoom-out}
+#lb.on{display:grid}#lb img{max-width:100%;max-height:100%;border-radius:8px}
+.tabs{display:flex;gap:8px;padding:12px clamp(16px,5vw,64px);border-bottom:1px solid var(--line);background:var(--bg)}
+.tabs button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 18px}
+.tabs button[aria-selected=true]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+[hidden]{display:none!important}
+#viewer{padding:20px clamp(16px,5vw,64px) 40px;max-width:1280px;margin:0 auto}
+.stage:fullscreen{display:grid;place-items:center}.stage:fullscreen img{max-height:100vh}.stage{position:relative;cursor:pointer;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.stage img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.sbar{display:flex;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}
+.sbar .ttl{flex:1;font-weight:600}
+.sbar .cnt{color:var(--mut);font-variant-numeric:tabular-nums}
+.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.thumbs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));margin-top:16px}
+.thumbs button{padding:0;background:var(--card);border:2px solid transparent;border-radius:8px;overflow:hidden;min-height:0;text-align:left;color:var(--ink)}
+.thumbs button[aria-current=true]{border-color:var(--gold)}
+.thumbs img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.thumbs span{display:block;font-size:12px;font-weight:500;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#apps{padding:20px clamp(16px,5vw,64px) 40px;max-width:1280px;margin:0 auto}
+.afilter{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}.afilter .on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.ahead,.arow{display:grid;grid-template-columns:170px 1fr 1fr;gap:10px;margin-bottom:10px}
+.ahead div{padding:8px 12px;border-radius:10px;font-weight:600;background:var(--card);border:1px solid var(--line)}
+.ahead .hme{background:var(--gold);color:var(--navy);border-color:var(--gold)}.ahead .hus{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ajob{font-weight:600;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.acol{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));align-content:start}
+.app{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.app.me{border-top:3px solid var(--gold)}.app.us{border-top:3px solid #4F6FA8}
+.app b{display:block;font-size:15px}.app span{display:block;font-size:13px;color:var(--mut)}
+#apps[data-f=me] .us,#apps[data-f=me] .hus,#apps[data-f=us] .me,#apps[data-f=us] .hme{display:none}
+#apps[data-f=me] .arow,#apps[data-f=me] .ahead,#apps[data-f=us] .arow,#apps[data-f=us] .ahead{grid-template-columns:170px 1fr}
+@media(max-width:700px){.ahead{display:none}.arow{grid-template-columns:1fr}.app.me::after{content:" · ME";font-size:11px;color:var(--mut)}.app.us::after{content:" · US";font-size:11px;color:var(--mut)}}
+.quizcard{display:flex;gap:18px;align-items:center;background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:14px 18px;margin-bottom:16px;flex-wrap:wrap}
+.quizcard img{background:#fff;border-radius:8px;padding:6px;flex:none}
+.qbtn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:600;padding:9px 16px;border-radius:8px;text-decoration:none}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--navy);color:#fff;padding:clamp(28px,5vw,56px) clamp(16px,5vw,64px)}
+.hero h1{font-size:clamp(36px,5vw,56px)}
+.hero p{color:#C9D4E6;max-width:68ch;margin:.3em 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:rgba(219,182,78,.18);color:#F3E2B0;border-radius:99px;padding:4px 12px;font-size:14px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px clamp(16px,5vw,64px);overflow-x:auto}
+nav.toc a{flex:none;text-decoration:none;padding:6px 12px;border-radius:99px;font-size:14px;font-weight:500}
+nav.toc a:hover{background:var(--card)}
+main{padding:0 clamp(16px,5vw,64px) 60px;max-width:1240px;margin:0 auto}
+section{padding-top:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.kick{color:var(--gold);font-weight:600;font-size:14px}
+.mut{color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.copybox{position:relative;margin:10px 0}
+.copybox pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;max-height:420px;overflow:auto}
+.copybox button{position:absolute;top:8px;right:8px;min-height:32px;padding:4px 10px;font-size:13px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line)}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:#DBB64E;flex:none}
+.flow{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.num{width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:700;font-family:"Cormorant Garamond",serif;font-size:22px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.box > b{display:block}
+.box p{margin:.35em 0}
+.fl{font-size:12.5px;font-weight:600;color:light-dark(#7A5B0C,#DBB64E);margin-top:10px}
+.copybox pre{padding-right:74px}
+.branch{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-left:56px}
+.yes{border-color:var(--ok)}.no{border-color:var(--bad)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:rgba(219,182,78,.22)}
+.warn{border-left:0;background:color-mix(in srgb,var(--gold) 14%,var(--card))}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}}
+</style>
+
+<header class="hero">
+  <div class="kick">Productive Workforce Pilot · Session 4 of 4 · Slides + trainer playbook</div>
+  <h1>Plan My Second Brain</h1>
+  <p>Page 1: today's slides. Page 2: the playbook with prompts, PARA, the form and the Project Launchpad flow step by step. Page 3: the Microsoft 365 apps, ME vs US.</p>
+  <div class="chips"><span class="chip">Thu 17 Dec 2026</span><span class="chip">2 hours · Zoom</span><span class="chip">Then the Christmas party</span></div>
+</header>
+
+<div class="tabs" role="tablist" aria-label="Pages">
+  <button role="tab" id="t-slides" aria-controls="p-slides" aria-selected="true">📊 1 · Slides</button>
+  <button role="tab" id="t-play" aria-controls="p-play" aria-selected="false">📘 2 · Playbook</button>
+  <button role="tab" id="t-apps" aria-controls="p-apps" aria-selected="false">🧰 3 · M365 apps (35+)</button>
+</div>
+<div id="p-slides" role="tabpanel" aria-labelledby="t-slides">
+<div id="viewer">
+  <div class="quizcard">
+    <img src="quiz-qr.png" alt="QR code to join the Wayground quiz" width="150" height="150">
+    <div><div class="kick">🎯 Quick quiz · 10 questions</div>
+      <h3 style="margin:.2em 0">Join on your phone</h3>
+      <p class="mut" style="margin:0 0 10px">Scan the QR or tap the link. No login needed. Game code <b>781644</b>.</p>
+      <a class="qbtn" href="https://wayground.com/join?gc=781644" target="_blank" rel="noopener">Open the quiz ↗</a>
+      <span class="mut" style="font-size:13px;margin-left:8px">wayground.com/join?gc=781644</span></div>
+  </div>
+    <div class="sbar"><span class="ttl" id="sTitle"></span><span class="cnt" id="sCount"></span>
+    <button class="ghost" id="sPrev" aria-label="Previous slide">‹ Prev</button><button id="sNext" aria-label="Next slide">Next ›</button>
+    <button class="ghost" id="sFull">⛶ Full screen</button>
+</div>
+  <div class="stage" id="stage"><img id="sImg" alt=""></div>
+  <p class="mut" style="font-size:14px">Use ← → keys or swipe. Tap a slide below to jump.</p>
+  <div class="thumbs" id="thumbs"></div>
+</div>
+</div>
+<div id="p-apps" role="tabpanel" aria-labelledby="t-apps" hidden>
+<div id="apps">
+  <div class="kick">Microsoft 365 at Deima</div>
+  <h2>35+ apps, each built for a job</h2>
+  <p class="mut">Here are 27 of them, sorted by job. Start in <b>ME</b> (your own work), move to <b>US</b> when the team needs it. See them all: app launcher › <b>All apps</b>.</p>
+  <div class="afilter" role="group" aria-label="Show">
+    <button class="ghost on" data-f="all">All</button><button class="ghost" data-f="me">ME · personal</button><button class="ghost" data-f="us">US · team</button>
+  </div>
+  <div class="ahead"><div>Job</div><div class="hme">ME · personal</div><div class="hus">US · team</div></div>
+  <div class="arow"><div class="ajob">📁 Store files</div><div class="acol me"><div class="app me"><b>OneDrive</b><span>Your own files, on every device.</span></div></div><div class="acol us"><div class="app us"><b>SharePoint</b><span>Team sites: shared files and news.</span></div></div></div><div class="arow"><div class="ajob">✅ Tasks</div><div class="acol me"><div class="app me"><b>To Do</b><span>Your personal task list.</span></div><div class="app me"><b>Planner (MyOS)</b><span>Your own plan board with buckets.</span></div></div><div class="acol us"><div class="app us"><b>Planner team boards</b><span>Plans, owners, due dates, progress.</span></div></div></div><div class="arow"><div class="ajob">💡 Notes & ideas</div><div class="acol me"><div class="app me"><b>OneNote</b><span>Your personal digital notebook.</span></div><div class="app me"><b>Loop workspace</b><span>Your private pages for thinking.</span></div></div><div class="acol us"><div class="app us"><b>Loop pages</b><span>Pages the team edits together, live.</span></div><div class="app us"><b>Whiteboard</b><span>Free-form canvas for ideas.</span></div></div></div><div class="arow"><div class="ajob">💬 Talk & meet</div><div class="acol me"><div class="app me"><b>Outlook</b><span>Email, schedule and tasks.</span></div><div class="app me"><b>Calendar</b><span>Manage and share your schedule.</span></div></div><div class="acol us"><div class="app us"><b>Bookings</b><span>People book a time with you from a link.</span></div><div class="app us"><b>Engage</b><span>Connect and share across the company.</span></div></div></div><div class="arow"><div class="ajob">🎨 Create</div><div class="acol me"><div class="app me"><b>Word</b><span>Documents.</span></div><div class="app me"><b>Excel</b><span>Numbers, tables and sums.</span></div><div class="app me"><b>PowerPoint</b><span>Slides and decks.</span></div><div class="app me"><b>Clipchamp</b><span>Short videos and screen recordings.</span></div></div><div class="acol us"><div class="app us"><b>Sway</b><span>Interactive reports and stories.</span></div><div class="app us"><b>Visio</b><span>Diagrams and flowcharts.</span></div></div></div><div class="arow"><div class="ajob">⚡ Collect & automate</div><div class="acol me"><div class="app me"><b>Forms</b><span>Surveys, quizzes and request forms.</span></div><div class="app me"><b>Power Automate</b><span>Automate repeat work between apps.</span></div></div><div class="acol us"><div class="app us"><b>Lists</b><span>Track data in shared lists.</span></div><div class="app us"><b>Copilot Studio</b><span>Build AI agents and workflows.</span></div><div class="app us"><b>Power Pages</b><span>Low-code business websites.</span></div></div></div><div class="arow"><div class="ajob">🌱 Grow</div><div class="acol me"><div class="app me"><b>Insights</b><span>Your work habits and wellbeing.</span></div><div class="app me"><b>Viva Learning</b><span>Courses and learning content.</span></div><div class="app me"><b>Learning activities</b><span>AI-powered learning activities.</span></div></div><div class="acol us"><div class="app us"><b>Org Explorer</b><span>See who works where.</span></div><div class="app us"><b>Connections</b><span>Company news, tools and resources.</span></div></div></div>
+</div>
+</div>
+<div id="p-play" role="tabpanel" aria-labelledby="t-play" hidden>
+<nav class="toc scroll" aria-label="Sections">
+  <a href="#prep">1 · Prep checklist</a><a href="#prompts">2 · Copilot prompts</a><a href="#para">3 · PARA</a><a href="#forms">4 · Form</a><a href="#launchpad">5 · Project Launchpad</a><a href="#errors">6 · Errors &amp; fixes</a><a href="#lab">7 · Korea lab</a><a href="#after">8 · After the session</a>
+</nav>
+
+<main>
+
+<section id="prep">
+  <div class="kick">Before you go live</div>
+  <h2>1 · Pre-session checklist</h2>
+  <p class="mut">Tick as you go. Your ticks stay in this browser only.</p>
+  <div class="grid">
+    <div class="card check"><h3 style="margin-top:0">📝 Forms</h3>
+      <label><input type="checkbox" data-k="f3"><span>Project Launchpad form ready: Project name (required), Upload files, Due date (required), Project notes</span></label>
+      <label><input type="checkbox" data-k="f4"><span>Launchpad form setting: <b>Only people in my organisation can respond</b></span></label>
+    </div>
+    <div class="card check"><h3 style="margin-top:0">☁️ OneDrive + To Do</h3>
+      <label><input type="checkbox" data-k="o1"><span>OneDrive root has a folder named exactly <b>Projects</b></span></label>
+      <label><input type="checkbox" data-k="o2"><span>Your own PARA folders exist (Projects · Areas · Resources · Archives) for the demo (section 3)</span></label>
+      <label><input type="checkbox" data-k="o3"><span>To Do open in a tab, list "Tasks" visible</span></label>
+      <label><input type="checkbox" data-k="o4"><span>Old test folders and the stray "PPSS-Due" file deleted</span></label>
+    </div>
+    <div class="card check"><h3 style="margin-top:0">⚡ Power Automate</h3>
+      <label><input type="checkbox" data-k="p1"><span>Flow renamed to <b>🚀 Project Launchpad</b> and turned on</span></label>
+      <label><input type="checkbox" data-k="p2"><span>Tested <b>with</b> a file (True path) ✅</span></label>
+      <label><input type="checkbox" data-k="p3"><span>Tested <b>without</b> a file (False path) ✅</span></label>
+      <label><input type="checkbox" data-k="p4"><span>"Current time" step deleted (not used)</span></label>
+      <label><input type="checkbox" data-k="p5"><span>Flow Coach agent still works in Copilot Chat</span></label>
+    </div>
+  </div>
+</section>
+
+<section id="prompts">
+  <div class="kick">Paste into Copilot Chat</div>
+  <h2>2 · Copilot prompts</h2>
+  <p class="mut">All work with free Copilot Chat (m365.cloud.microsoft → Copilot). Copy → paste → ask. Never paste passport, visa, ID or bank details.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">🧠 Second Brain study buddy (open at the start of the session)</h3>
+    <div class="copybox"><pre id="pBuddy">You are my friendly study buddy for Deima Campus Session 4: "Plan My Second Brain".
+About me: I work at Deima [Travels / Campus / Consultancy / Group]. We use Microsoft 365 Business Standard, free Copilot Chat, no Teams (we use Zoom).
+
+Today we learn:
+- CODE: Capture, Organise, Distill, Express
+- PARA folders in OneDrive: 1 Projects, 2 Areas, 3 Resources, 4 Archives
+- Project Launchpad: a Microsoft Form + Power Automate flow that creates a project folder, saves files and adds a To Do task
+- Loop Scribe: turning rough notes into clean Loop notes
+- Express: email replies, Bookings links, Outlook newsletters, Clipchamp videos
+
+How to help me:
+- Explain in plain, simple English with a short example from my company.
+- Give steps as a numbered list, one action per step.
+- If I say "QUIZ ME", ask me 3 quick questions, one at a time.
+- If I say "WHERE DOES IT GO?" and describe a file, tell me the PARA folder and why.
+- Never ask for or repeat passwords, passport, visa, ID or bank details.
+Start by asking which company I work in.</pre><button data-copy="pBuddy">Copy</button></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">🔁✍️ Loop Scribe (rough notes → clean Loop page)</h3>
+    <p class="mut">New short version, no tables, with a tag line.</p>
+    <div class="copybox"><pre id="pScribe">You are 🔁✍️ LOOP SCRIBE, a note-taker for Deima staff.
+Turn the rough notes, email text or call notes I paste into a clean page I can paste into Microsoft Loop.
+
+OUTPUT (always in this order, no tables)
+🏷️ Tag: [Meeting / Call / Project / Idea] · [Company] · [Date] · [Owner]
+📌 Title: short and clear (What – Who (When))
+📝 Summary: 2–3 lines on what this is about
+🔑 Key points: short bullets
+✅ Decisions: bullets, or "None yet"
+☐ Action items: ☐ task – owner – due date
+❓ Open questions: bullets, or "None"
+📁 Where it goes: the PARA folder (1 Projects / 2 Areas / 3 Resources / 4 Archives) and why
+
+RULES
+- Use only what I gave you. Never invent names, dates, prices or decisions. Write [?] where something is missing.
+- Plain, simple English. Keep it short: what matters, nothing more.
+- No passport, visa, ID, bank or other personal numbers. Replace them with [removed].
+- No tables.
+
+COMMANDS
+/new – start a fresh page · /shorter – cut it by half · /tasks – only the action items · /email – turn it into a follow-up email · /stop – end
+
+Reply "Ready. Paste your notes." and wait.</pre><button data-copy="pScribe">Copy</button></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">🤖 Flow Coach agent (from Session 2, for Power Automate questions)</h3>
+    <p class="mut">Copilot → Agents → New agent → Configure. Name: <b>Flow Coach</b>. Knowledge → Public websites: <code>https://learn.microsoft.com/en-us/power-automate/</code></p>
+    <div class="copybox"><pre id="pCoach">You are Flow Coach for Deima staff who are new to Power Automate.
+Users have Microsoft 365 Business Standard and do NOT use Teams.
+Use ONLY standard connectors: Outlook, OneDrive, SharePoint, Planner, Forms, Excel, Approvals, Microsoft To-Do.
+Never suggest Teams, Premium connectors (HTTP, SQL, Dataverse), AI Builder or desktop flows.
+When asked for a flow, answer in this format:
+1) Flow type (Automated / Instant / Scheduled)
+2) Trigger (exact name)
+3) Actions, numbered, with exact names and what to fill in
+4) How to test it
+5) One common mistake
+Use plain English and short steps. If unsure, say so and link the Microsoft Learn page.
+Never ask for passwords, passport, visa, bank or ID numbers.</pre><button data-copy="pCoach">Copy</button></div>
+    <div class="copybox"><pre id="pStarters">Starter prompts (add 3):
+Help me build Project Launchpad: a Form that creates a OneDrive project folder and a To Do task
+My Create file step says "invalid characters" in the folder name. How do I fix it?
+How do I copy files uploaded in Microsoft Forms into a OneDrive folder?</pre><button data-copy="pStarters">Copy</button></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">🛠️ Launchpad helper (paste into Copilot Chat when someone is stuck)</h3>
+    <div class="copybox"><pre id="pHelper">You are helping a Deima staff member fix their "Project Launchpad" flow in Power Automate (Business Standard, standard connectors only).
+
+The flow, in order:
+1. Trigger: Microsoft Forms – When a new response is submitted (form "Project Launchpad")
+2. Microsoft Forms – Get response details (Response Id from the trigger)
+3. Compose – folder name = [Project name] + "_" + Sri Lanka time, formatted yyyy_MM_dd_HHmm
+4. OneDrive for Business – Create file: Folder Path /Projects/[Compose Outputs], File Name concat(outputs('Compose'),'.txt'), File Content = project + notes
+5. Condition: Upload files is not equal to (empty)
+   True: Parse JSON (Upload files) → For each: OneDrive Copy file (File = Body id, Destination /Projects/[Outputs]/[Body name]) → Create share link by path (/Projects/[Outputs]) → Microsoft To-Do Add a to-do (V3)
+   False: Microsoft To-Do Add a to-do (V3)
+6. To-do: Title "🚀 " + Outputs, Due Date = [Due date] + "T09:00:00", Body = folder link + notes
+
+Known problems:
+- Folder names cannot contain : / \ ? * " &lt; &gt; | and cannot start with a space.
+- A picked folder (📁 picker) stores a hidden ID; type the path as text instead.
+- Dynamic values must be chips; text in [brackets] is typed by mistake.
+- Forms uploads are stored in the form owner's OneDrive, so the form and the flow must use the same account.
+
+I will paste the error message or describe what happens. Ask me one question at a time, then tell me exactly which step and box to change, and what to put in it.</pre><button data-copy="pHelper">Copy</button></div>
+  </div>
+</section>
+
+<section id="para">
+  <div class="kick">Organise · OneDrive = Me</div>
+  <h2>3 · PARA in OneDrive</h2>
+  <p class="mut">Four folders in your OneDrive. Every file goes in one of them. Project Launchpad saves into <b>Projects</b>, so use these exact names (no numbers in front).</p>
+  <div class="card">
+    <h3 style="margin-top:0">The four folders</h3>
+<div class="copybox"><pre id="pa1">OneDrive (My files)
+├── Projects     → has an end date        e.g. PPSS_2026_12_17_0905
+├── Areas        → ongoing, no end date   e.g. Suppliers, Admissions
+├── Resources    → useful to look up      e.g. Templates, Price lists
+└── Archives     → finished or inactive   e.g. 2026 finished projects</pre><button data-copy="pa1">Copy</button></div>
+    <p class="mut">OneDrive → <b>My files</b> → <b>+ Add new › Folder</b>. Copy each name:</p>
+    <div class="grid">
+      <div><div class="fl">📁 1 · Projects</div><div class="copybox"><pre id="pa2">Projects</pre><button data-copy="pa2">Copy</button></div></div>
+      <div><div class="fl">🔁 2 · Areas</div><div class="copybox"><pre id="pa3">Areas</pre><button data-copy="pa3">Copy</button></div></div>
+      <div><div class="fl">📚 3 · Resources</div><div class="copybox"><pre id="pa4">Resources</pre><button data-copy="pa4">Copy</button></div></div>
+      <div><div class="fl">🗄️ 4 · Archives</div><div class="copybox"><pre id="pa5">Archives</pre><button data-copy="pa5">Copy</button></div></div>
+    </div>
+  </div>
+
+  <h3>Where does this file go? (ask in order)</h3>
+  <div class="grid">
+    <div class="card"><b>1 · Has a deadline or end?</b><p class="mut" style="margin:.4em 0 0">→ <b>Projects</b>. A tour, a proposal, an event, an intake.</p></div>
+    <div class="card"><b>2 · My ongoing job, no end?</b><p class="mut" style="margin:.4em 0 0">→ <b>Areas</b>. Suppliers, admissions, client accounts.</p></div>
+    <div class="card"><b>3 · Just useful to look up?</b><p class="mut" style="margin:.4em 0 0">→ <b>Resources</b>. Templates, guides, price lists, training notes.</p></div>
+    <div class="card"><b>4 · Finished or not active?</b><p class="mut" style="margin:.4em 0 0">→ <b>Archives</b>. Move the whole project folder here when it's done.</p></div>
+  </div>
+
+  <h3>Same four folders, every company</h3>
+  <div class="grid">
+<div class="card"><b>✈️ Travels</b><p class="mut" style="margin:.4em 0 0"><b>Areas:</b> Suppliers · Hotels &amp; transport · Visa process<br><b>Resources:</b> Tour templates · Price lists · Brochures</p></div><div class="card"><b>🎓 Campus</b><p class="mut" style="margin:.4em 0 0"><b>Areas:</b> Admissions · Course schedules · Student support<br><b>Resources:</b> Course outlines · Forms · Marketing kit</p></div><div class="card"><b>💼 Consultancy</b><p class="mut" style="margin:.4em 0 0"><b>Areas:</b> Client accounts · Proposals · Reporting<br><b>Resources:</b> Proposal templates · Frameworks · Case studies</p></div><div class="card"><b>🏢 Group</b><p class="mut" style="margin:.4em 0 0"><b>Areas:</b> Finance · HR · Admin<br><b>Resources:</b> Policies · Templates · Training notes (Sessions 1–4)</p></div>
+  </div>
+  <div class="card warn" style="margin-top:12px"><b>Keep it simple:</b> no more than 2 folder levels inside each PARA folder. Name project folders the Launchpad way: <code>Name_yyyy_MM_dd_HHmm</code>. Passports, visas, IDs and candidate documents never go in personal OneDrive: secured SharePoint only. Never paste them into Copilot, videos or screenshots.</div>
+</section>
+
+<section id="forms">
+  <div class="kick">Build before the session</div>
+  <h2>4 · Form to build</h2>
+  <p class="mut">forms.office.com → <b>New Form</b>. Copy each piece into its box, in order.</p>
+  <div class="card">
+    <h3 style="margin-top:0">🚀 Project Launchpad form</h3>
+<div class="fl">Form title</div><div class="copybox"><pre id="fm1">🚀 Project Launchpad</pre><button data-copy="fm1">Copy</button></div><div class="fl">Form description</div><div class="copybox"><pre id="fm2">Start a new project: folder, files and task in one go.</pre><button data-copy="fm2">Copy</button></div><div class="box" style="margin-top:12px"><b>Question 1 · Text · turn on Required</b><div class="fl">Question</div><div class="copybox"><pre id="fm3">Project name</pre><button data-copy="fm3">Copy</button></div><div class="fl">Subtitle (⋯ → Subtitle)</div><div class="copybox"><pre id="fm4">What – Who (When). Don&#x27;t use : / \ ? * &quot; &lt; &gt; |</pre><button data-copy="fm4">Copy</button></div></div><div class="box" style="margin-top:12px"><b>Question 2 · Upload file (up to 10 files)</b><div class="fl">Question</div><div class="copybox"><pre id="fm5">Upload files</pre><button data-copy="fm5">Copy</button></div></div><div class="box" style="margin-top:12px"><b>Question 3 · Date · turn on Required</b><div class="fl">Question</div><div class="copybox"><pre id="fm6">Due date</pre><button data-copy="fm6">Copy</button></div></div><div class="box" style="margin-top:12px"><b>Question 4 · Text · turn on Long answer</b><div class="fl">Question</div><div class="copybox"><pre id="fm7">Project notes</pre><button data-copy="fm7">Copy</button></div></div><div class="box" style="margin-top:12px"><b>Settings (⋯ → Settings)</b><p>Who can fill out this form: <b>Only people in my organisation can respond</b> · Record name: on or off, either works.</p><div class="fl">Customise thank-you message</div><div class="copybox"><pre id="fm8">✅ Project created. Check OneDrive › Projects and your To Do list.</pre><button data-copy="fm8">Copy</button></div></div>
+  </div>
+</section>
+
+<section id="launchpad">
+  <div class="kick">Live demo + staff build</div>
+  <h2>5 · Project Launchpad: build it step by step</h2>
+  <p class="mut">One form submit → a project folder in OneDrive, the uploaded files inside it, and a To Do task with the due date. Copy each expression straight from its step. The <code>r…</code> keys are from <b>your</b> form: staff with their own form should insert the chip instead of the key.</p>
+  <figure class="ov"><button class="shot" data-full="img/flow-overview.jpg" aria-label="Open flow screenshot"><img src="img/flow-overview.jpg" alt="The finished Project Launchpad flow in Power Automate"></button><figcaption class="mut">The finished flow. Tap to enlarge.</figcaption></figure>
+  <div class="flow">
+<div class="step"><div class="num">1</div><div class="box"><span class="tag">Trigger · Microsoft Forms</span><b>When a new response is submitted</b><p>Form Id: <b>🚀 Project Launchpad</b>. Starts the flow every time someone submits.</p></div></div>
+<div class="step"><div class="num">2</div><div class="box"><span class="tag">Microsoft Forms</span><b>Get response details</b><p>Form Id: the same form · Response Id: insert <i>Response Id</i> from the trigger. You now have chips: Project name, Upload files, Due date, Project notes.</p></div></div>
+<div class="step"><div class="num">3</div><div class="box"><span class="tag">Data Operation</span><b>Compose · the folder name</b><p>Insert chip <i>Project name</i>, type <code>_</code>, then click <b>fx</b> and paste:</p><div class="fl">fx · Sri Lanka date and time</div><div class="copybox"><pre id="x5">addMinutes(utcNow(), 330, &#x27;yyyy_MM_dd_HHmm&#x27;)</pre><button data-copy="x5">Copy</button></div><p class="mut">Result: <code>PPSS_2026_12_17_0905</code> (no colons). Optional “safe” version: replace the whole Inputs with this one fx. It removes bad characters and uses “Project” if the name is empty.</p><div class="fl">fx · safe version (optional)</div><div class="copybox"><pre id="x6">concat(if(empty(outputs(&#x27;Get_response_details&#x27;)?[&#x27;body/r6b14278e1c644ae4aa95f1e17fea14c8&#x27;]), &#x27;Project&#x27;, trim(replace(replace(replace(replace(replace(replace(replace(outputs(&#x27;Get_response_details&#x27;)?[&#x27;body/r6b14278e1c644ae4aa95f1e17fea14c8&#x27;], &#x27;:&#x27;, &#x27;-&#x27;), &#x27;/&#x27;, &#x27;-&#x27;), &#x27;\&#x27;, &#x27;-&#x27;), &#x27;?&#x27;, &#x27;&#x27;), &#x27;*&#x27;, &#x27;&#x27;), &#x27;&lt;&#x27;, &#x27;&#x27;), &#x27;&gt;&#x27;, &#x27;&#x27;))), &#x27;_&#x27;, addMinutes(utcNow(), 330, &#x27;yyyy_MM_dd_HHmm&#x27;))</pre><button data-copy="x6">Copy</button></div><div class="fl">📸 Screenshots · tap to enlarge</div><div class="shots"><button class="shot" data-full="img/compose-2.jpg" aria-label="Open screenshot"><img src="img/compose-2.jpg" alt="compose screenshot" loading="lazy"></button><button class="shot" data-full="img/compose-3.jpg" aria-label="Open screenshot"><img src="img/compose-3.jpg" alt="compose screenshot" loading="lazy"></button><button class="shot" data-full="img/compose-4.jpg" aria-label="Open screenshot"><img src="img/compose-4.jpg" alt="compose screenshot" loading="lazy"></button></div></div></div>
+<div class="step"><div class="num">4</div><div class="box"><span class="tag">OneDrive for Business</span><b>Create file · makes the folder</b><div class="fl">Folder Path · TYPE this (no folder picker), then insert Compose › Outputs</div><div class="copybox"><pre id="x7">/Projects/</pre><button data-copy="x7">Copy</button></div><div class="fl">File Name · click fx, paste (don't type .txt after it)</div><div class="copybox"><pre id="x8">concat(outputs(&#x27;Compose&#x27;), &#x27;.txt&#x27;)</pre><button data-copy="x8">Copy</button></div><div class="fl">File Content · type the labels, insert the chips</div><div class="copybox"><pre id="x9">Project: [Compose › Outputs]
+Notes: [Project Notes]</pre><button data-copy="x9">Copy</button></div><p class="mut">The path is new, so OneDrive creates the folder automatically.</p><div class="fl">📸 Screenshots · tap to enlarge</div><div class="shots"><button class="shot" data-full="img/create-2.jpg" aria-label="Open screenshot"><img src="img/create-2.jpg" alt="create screenshot" loading="lazy"></button><button class="shot" data-full="img/create-3.jpg" aria-label="Open screenshot"><img src="img/create-3.jpg" alt="create screenshot" loading="lazy"></button><button class="shot" data-full="img/create-4.jpg" aria-label="Open screenshot"><img src="img/create-4.jpg" alt="create screenshot" loading="lazy"></button></div></div></div>
+<div class="step"><div class="num">5</div><div class="box"><span class="tag">Control</span><b>Condition · were files uploaded?</b><p>Left: insert <i>Upload files</i> · Middle: <b>is not equal to</b> · Right: leave empty. Delete any extra empty row.</p><div class="fl">📸 Screenshots · tap to enlarge</div><div class="shots"><button class="shot" data-full="img/cond-2.jpg" aria-label="Open screenshot"><img src="img/cond-2.jpg" alt="cond screenshot" loading="lazy"></button><button class="shot" data-full="img/cond-3.jpg" aria-label="Open screenshot"><img src="img/cond-3.jpg" alt="cond screenshot" loading="lazy"></button></div></div></div>
+    <div class="branch">
+      <div class="box yes"><span class="tag">True · files uploaded</span>
+        <b>5a · Parse JSON</b><p>Content: insert <i>Upload files</i>. Schema: paste this.</p><div class="fl">Schema</div><div class="copybox"><pre id="x10">{
+  &quot;type&quot;: &quot;array&quot;,
+  &quot;items&quot;: {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {
+      &quot;name&quot;: { &quot;type&quot;: &quot;string&quot; },
+      &quot;link&quot;: { &quot;type&quot;: &quot;string&quot; },
+      &quot;id&quot;:   { &quot;type&quot;: &quot;string&quot; },
+      &quot;size&quot;: { &quot;type&quot;: &quot;integer&quot; }
+    }
+  }
+}</pre><button data-copy="x10">Copy</button></div><div class="fl">📸 Screenshots · tap to enlarge</div><div class="shots"><button class="shot" data-full="img/parse-2.jpg" aria-label="Open screenshot"><img src="img/parse-2.jpg" alt="parse screenshot" loading="lazy"></button><button class="shot" data-full="img/parse-3.jpg" aria-label="Open screenshot"><img src="img/parse-3.jpg" alt="parse screenshot" loading="lazy"></button></div>
+        <b style="margin-top:12px">5b · Copy file (the For each loop appears by itself)</b><p>File: insert <i>id</i> (from Parse JSON) · Overwrite: <b>No</b></p><div class="fl">Destination File Path · type /Projects/ and / , insert the chips</div><div class="copybox"><pre id="x11">/Projects/[Compose › Outputs]/[name]</pre><button data-copy="x11">Copy</button></div><div class="fl">📸 Screenshots · tap to enlarge</div><div class="shots"><button class="shot" data-full="img/copy-2.jpg" aria-label="Open screenshot"><img src="img/copy-2.jpg" alt="copy screenshot" loading="lazy"></button><button class="shot" data-full="img/copy-3.jpg" aria-label="Open screenshot"><img src="img/copy-3.jpg" alt="copy screenshot" loading="lazy"></button><button class="shot" data-full="img/copy-4.jpg" aria-label="Open screenshot"><img src="img/copy-4.jpg" alt="copy screenshot" loading="lazy"></button></div>
+        <b style="margin-top:12px">5c · Create share link by path</b><div class="fl">File Path</div><div class="copybox"><pre id="x12">/Projects/[Compose › Outputs]</pre><button data-copy="x12">Copy</button></div><p>Link type: <b>View</b> · Link scope: <b>Organization</b> (never Anonymous).</p><div class="fl">📸 Screenshots · tap to enlarge</div><div class="shots"><button class="shot" data-full="img/share-2.jpg" aria-label="Open screenshot"><img src="img/share-2.jpg" alt="share screenshot" loading="lazy"></button><button class="shot" data-full="img/share-3.jpg" aria-label="Open screenshot"><img src="img/share-3.jpg" alt="share screenshot" loading="lazy"></button><button class="shot" data-full="img/share-4.jpg" aria-label="Open screenshot"><img src="img/share-4.jpg" alt="share screenshot" loading="lazy"></button></div>
+        <b style="margin-top:12px">5d · Add a to-do (V3)</b><p>To-do List: <b>Tasks</b> · Title: type <code>🚀 </code> then insert <i>Compose › Outputs</i></p><div class="fl">Due Date · click fx, paste</div><div class="copybox"><pre id="x1">concat(outputs(&#x27;Get_response_details&#x27;)?[&#x27;body/r999b605792a5481c9ae12ca3f6ae14e2&#x27;], &#x27;T09:00:00&#x27;)</pre><button data-copy="x1">Copy</button></div><p class='mut'>Body Content: type the labels, insert the chips in the [ ] places.</p><div class="fl">Body Content</div><div class="copybox"><pre id="x2">📁 Folder: [Create share link › Web URL]
+📝 Notes: [Project Notes]
+📅 Due: [Due date]</pre><button data-copy="x2">Copy</button></div><div class="fl">📸 Screenshots · tap to enlarge</div><div class="shots"><button class="shot" data-full="img/todo-2.jpg" aria-label="Open screenshot"><img src="img/todo-2.jpg" alt="todo screenshot" loading="lazy"></button><button class="shot" data-full="img/todo-3.jpg" aria-label="Open screenshot"><img src="img/todo-3.jpg" alt="todo screenshot" loading="lazy"></button><button class="shot" data-full="img/todo-4.jpg" aria-label="Open screenshot"><img src="img/todo-4.jpg" alt="todo screenshot" loading="lazy"></button><button class="shot" data-full="img/todo-5.jpg" aria-label="Open screenshot"><img src="img/todo-5.jpg" alt="todo screenshot" loading="lazy"></button></div></div>
+      <div class="box no"><span class="tag">False · no files</span>
+        <b>5e · Add a to-do (V3) 1</b><p>Same as 5d: List <b>Tasks</b>, Title <code>🚀 </code>+ <i>Outputs</i>.</p><div class="fl">Due Date · click fx, paste</div><div class="copybox"><pre id="x3">concat(outputs(&#x27;Get_response_details&#x27;)?[&#x27;body/r999b605792a5481c9ae12ca3f6ae14e2&#x27;], &#x27;T09:00:00&#x27;)</pre><button data-copy="x3">Copy</button></div><div class="fl">Body Content</div><div class="copybox"><pre id="x4">📁 Folder: OneDrive › Projects › [Compose › Outputs]
+📝 Notes: [Project Notes]
+📅 Due: [Due date]</pre><button data-copy="x4">Copy</button></div></div>
+    </div>
+  </div>
+
+  <h3>The CODE behind it</h3>
+  <div class="grid">
+    <div class="card"><b>C · Capture</b><p class="mut" style="margin:.3em 0 0">The form takes the name, files, date and notes in one place.</p></div>
+    <div class="card"><b>O · Organise</b><p class="mut" style="margin:.3em 0 0">The flow files everything in Projects and adds the task.</p></div>
+    <div class="card"><b>D · Distill</b><p class="mut" style="margin:.3em 0 0">You: notes → Loop Scribe → Loop page.</p></div>
+    <div class="card"><b>E · Express</b><p class="mut" style="margin:.3em 0 0">You: reply, quote, Bookings link, newsletter.</p></div>
+  </div>
+</section>
+
+<section id="errors">
+  <div class="kick">Questions people will ask</div>
+  <h2>6 · Errors and fixes</h2>
+  <div class="card scroll">
+  <table class="stack">
+    <thead><tr><th>What they see</th><th>Why</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>"contains invalid expression(s)" when saving</td><td>A broken chip (pasted text turned into a token)</td><td>Delete that chip. Insert values from Dynamic content, or type the whole thing with fx.</td></tr>
+      <tr><td>A <b>file</b> named like the project appears, no folder</td><td>Outputs is in File Name, not Folder Path</td><td>Folder Path: type <code>/Projects/</code> + Outputs. File Name: <code>concat(outputs('Compose'),'.txt')</code>.</td></tr>
+      <tr><td>Folder path ignores the project name</td><td>The 📁 picker saved a hidden folder ID</td><td>Clear Folder Path completely and <b>type</b> <code>/Projects/</code>.</td></tr>
+      <tr><td>"Cannot create folder … :"</td><td>A colon from the date/time</td><td>Format the time: <code>yyyy_MM_dd_HHmm</code>, never <code>HH:mm</code>.</td></tr>
+      <tr><td>"contains invalid characters" with " - 2026…"</td><td>Project name is empty or the key is wrong, so the name starts with a space</td><td>Make Project name required. Use the chip, or the safe expression.</td></tr>
+      <tr><td>Text like <code>[⚡ name]</code> in the output</td><td>Brackets were typed, not inserted</td><td>Delete it and insert the real chip (Body name after Parse JSON).</td></tr>
+      <tr><td>To Do: due date error</td><td>To Do needs date + time</td><td>Due date chip + <code>T09:00:00</code>.</td></tr>
+      <tr><td>Copy file: file not found</td><td>The form belongs to another account</td><td>The form and the flow must use the same account (uploads go to the form owner's OneDrive).</td></tr>
+      <tr><td>Parse JSON fails</td><td>Schema doesn't match</td><td>Run once with a file, copy the Upload files value from the run, use "Generate from sample".</td></tr>
+      <tr><td>Two tasks for one project</td><td>To Do is inside the For each loop</td><td>Drag Add a to-do out of the loop.</td></tr>
+      <tr><td>"Why not Planner?"</td><td>Planner actions need a Microsoft 365 group</td><td>To Do is personal. Planner is for team plans.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="lab">
+  <div class="kick">10 minutes · sample customer, fictional</div>
+  <h2>7 · Korea group lab (paste in Zoom chat)</h2>
+  <div class="grid">
+    <div class="card"><b>The email</b><div class="copybox"><pre id="kMail">Subject: Sri Lanka tour – March 2027
+Hi, we are 4 people from Seoul. We'd like a 10-day Sri Lanka tour in March: culture, beaches and wildlife. Mid-range hotels. Can you send a plan and price? – Ji-woo</pre><button data-copy="kMail">Copy</button></div></div>
+    <div class="card"><b>Call notes for Loop Scribe</b><div class="copybox"><pre id="kNotes">call w ji-woo – 2 couples, 1st time SL, want sigiriya + kandy + yala + south beach, no long drives &gt;5h, 1 cooking class, vegetarian x1, need quote by mon</pre><button data-copy="kNotes">Copy</button></div></div>
+    <div class="card"><b>Create corner prompt</b><div class="copybox"><pre id="kCreate">Write a warm 80-word welcome message for a group of 4 travellers from Seoul visiting Sri Lanka for 10 days in March (culture, beaches, wildlife). Friendly, simple English. Then suggest one image idea for a social post, no text or logos in the image.</pre><button data-copy="kCreate">Copy</button></div></div>
+  </div>
+  <div class="card"><b>Checklist for them:</b> C · Project Launchpad: "SL Tour – Korea Group" → O · Check the folder in Projects + the task in To Do → D · Notes → Loop Scribe → Loop page → E · Draft a reply with your Bookings link.</div>
+</section>
+
+<section id="after">
+  <div class="kick">Today, after the party</div>
+  <h2>8 · After the session</h2>
+  <div class="card check">
+    <label><input type="checkbox" data-k="a1"><span>Download the check-in and final feedback results</span></label>
+    <label><input type="checkbox" data-k="a2"><span>Note who attended and finished homework (certificate criteria)</span></label>
+    <label><input type="checkbox" data-k="a3"><span>Watch the 5 unclear homework videos + Buddhima's screenshots, then update the leaderboard</span></label>
+    <label><input type="checkbox" data-k="a4"><span>Confirm the certificate list and issue certificates (Certifier)</span></label>
+    <label><input type="checkbox" data-k="a5"><span>Send the thank-you email with the deck, playbook and Launchpad steps</span></label>
+    <label><input type="checkbox" data-k="a6"><span>Start the 30-day daily flow + first Deima Pulse digest date</span></label>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+{
+  const btns = document.querySelectorAll('[data-copy]');
+  btns.forEach((b) => b.addEventListener('click', async () => {
+    const el = document.getElementById(b.dataset.copy);
+    const old = b.textContent;
+    try { await navigator.clipboard.writeText(el.textContent); b.textContent = 'Copied ✓'; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected · Ctrl+C'; }
+    setTimeout(() => { b.textContent = old; }, 1600);
+  }));
+  const KEY = 'pw-s4-playbook-checks';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  document.querySelectorAll('input[data-k]').forEach((c) => {
+    c.checked = !!saved[c.dataset.k];
+    c.addEventListener('change', () => { saved[c.dataset.k] = c.checked; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} });
+  });
+}
+</script>
+<div id="lb" role="dialog" aria-label="Screenshot"><img alt=""></div>
+<script>
+(function(){const lb=document.getElementById('lb'),im=lb.querySelector('img');
+document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{im.src=b.dataset.full;im.alt=b.querySelector('img').alt;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});})();
+</script>
+<script>
+(function(){
+const T=["Plan My Second Brain", "By the end of today you can…", "Agenda · 2 hours", "Show me your homework", "Our journey so far", "Too much to remember", "Where today's idea comes from", "PARA: four folders for everything", "Same four folders, every company", "You already built a Second Brain", "CODE at the personal level", "Project Launchpad: one submit, everything set up", "Ask “Where will I use this?”", "One name, everywhere", "Nimal's journey", "Nimal's Japan trip in six steps", "Your turn: the Korea group · 10 min", "Create corner · 20 min", "What Express looks like at Deima", "Microsoft 365: 35+ apps, each built for a job", "Everything you learned, sorted into CODE", "Quick quiz · 10 questions", "Your 30-day daily flow", "Team Second Brain: monthly digest in Deima Pulse", "Your certificate", "Feedback, then questions", "Thank you"];
+const pS=document.getElementById('p-slides'),pP=document.getElementById('p-play');
+const TABS={slides:['t-slides','p-slides'],play:['t-play','p-play'],apps:['t-apps','p-apps']};
+function tab(w){if(!TABS[w])w='slides';for(const k in TABS){const on=k===w;document.getElementById(TABS[k][0]).setAttribute('aria-selected',on);document.getElementById(TABS[k][1]).hidden=!on}try{localStorage.setItem('s4tab',w)}catch(e){}window.scrollTo(0,0)}
+const tS=document.getElementById('t-slides'),tP=document.getElementById('t-play');document.getElementById('t-apps').onclick=()=>tab('apps');
+document.querySelectorAll('.afilter button').forEach(b=>b.onclick=()=>{document.getElementById('apps').dataset.f=b.dataset.f;document.querySelectorAll('.afilter button').forEach(x=>x.classList.toggle('on',x===b))});
+tS.onclick=()=>tab('slides');tP.onclick=()=>tab('play');
+document.querySelectorAll('nav.toc a').forEach(a=>a.addEventListener('click',()=>{if(pP.hidden)tab('play')}));
+const img=document.getElementById('sImg'),tt=document.getElementById('sTitle'),ct=document.getElementById('sCount'),th=document.getElementById('thumbs');
+const src=i=>'slides/s-'+String(i+1).padStart(2,'0')+'.jpg';
+let cur=0;
+T.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML='<img loading="lazy" alt=""><span></span>';b.querySelector('img').src=src(i);b.querySelector('span').textContent=(i+1)+' · '+t;b.setAttribute('aria-label','Slide '+(i+1)+': '+t);b.onclick=()=>{go(i);document.getElementById('stage').scrollIntoView({behavior:'smooth',block:'center'})};th.appendChild(b)});
+function go(i){cur=Math.max(0,Math.min(T.length-1,i));img.src=src(cur);img.alt='Slide '+(cur+1)+': '+T[cur];tt.textContent=T[cur];ct.textContent=(cur+1)+' / '+T.length;
+ [...th.children].forEach((b,j)=>b.setAttribute('aria-current',j===cur));if(cur+1<T.length){const p=new Image();p.src=src(cur+1)}}
+document.getElementById('sPrev').onclick=()=>go(cur-1);document.getElementById('sNext').onclick=()=>go(cur+1);
+document.getElementById('stage').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();go(e.clientX-r.left<r.width/3?cur-1:cur+1)};
+document.getElementById('sFull').onclick=()=>{const st=document.getElementById('stage');try{(st.requestFullscreen||st.webkitRequestFullscreen).call(st)}catch(e){}};
+document.addEventListener('keydown',e=>{if(pS.hidden||document.getElementById('lb')?.classList.contains('on'))return;if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1)});
+let x0=null;const st=document.getElementById('stage');st.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});st.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(cur+(d<0?1:-1));x0=null});
+go(0);
+let w='slides';try{w=localStorage.getItem('s4tab')||'slides'}catch(e){} if(w!=='slides')tab(w);
+})();
+</script>
+</body>
+</html>
